@@ -40,6 +40,7 @@ jobs:
       - name: Check exported files
         run: |
           test -s out/index.html
+          test -s out/about/index.html
           test -d out/_next/static
           test -s out/assets/meadow.webp
       - uses: actions/upload-pages-artifact@v5

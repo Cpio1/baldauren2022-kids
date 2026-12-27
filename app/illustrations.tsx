@@ -1,6 +1,7 @@
 import {base} from './content';
 
 const paths = {
+  home: <path d="M3 10 12 2l9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>,
   eye: <><path d="M2 12Q6 4.5 12 4.5T22 12Q18 19.5 12 19.5T2 12Z"/><circle cx="12" cy="12" r="3.4"/></>,
   menu: <path d="M3 5h18M3 12h18M3 19h18"/>,
   close: <path d="m6 6 12 12M6 18 18 6"/>,

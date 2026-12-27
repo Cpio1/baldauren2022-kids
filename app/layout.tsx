@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/nunito';
 import './globals.css';
+import { SiteShell } from './site-shell';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const metadata: Metadata = {
@@ -11,5 +12,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light' };
 
 export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
-  return <html lang="kk"><body>{children}</body></html>;
+  return <html lang="kk"><body><SiteShell>{children}</SiteShell></body></html>;
 }
