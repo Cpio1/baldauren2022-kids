@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { base, groupNames, instagram, map, phone, tel } from './content';
-import { Brush, Heart, Icon, Plane, Wave } from './illustrations';
+import { Brush, Icon, Plane, Wave } from './illustrations';
 import { useCopy } from './site-shell';
+import AboutSection from './about-section';
+import ParentsSection from './parents-section';
 
 const factIcons = ['clock','people','book','fork'] as const;
 
@@ -65,6 +67,7 @@ export default function Home() {
           </div>)}
       </dl>
     </section>
+    <AboutSection/>
     <section id="groups" aria-labelledby="groups-title" className="groups">
       <div className="wrap relative">
         <Plane/>
@@ -94,18 +97,7 @@ export default function Home() {
       </div>
       <Wave/>
     </section>
-    <section id="parents" aria-labelledby="parents-title" className="parents wrap">
-      <div className="parent-title"><h2 id="parents-title">{t.parents}<Heart/></h2></div>
-      <div className="questions">
-        {t.faqs.map(([question,answer],i)=>
-          <details key={i} name="faq">
-            <summary>{question}<Icon name="plus"/></summary>
-            <p>{answer}</p>
-            {i===0&&<a href={tel} className="inline-link"><Icon name="phone"/>{phone}</a>}
-            {i===2&&<a href={instagram} target="_blank" rel="noreferrer" className="inline-link"><Icon name="instagram"/>@bal_dauren2022</a>}
-          </details>)}
-      </div>
-    </section>
+    <ParentsSection/>
     <section id="contacts" aria-labelledby="contact-title" className="contacts relative">
       <Wave top/>
       <div className="wrap split">

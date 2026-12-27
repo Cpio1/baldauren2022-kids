@@ -9,6 +9,7 @@
   --panel: min(90%, 1200px, max(1040px, 148svh));
 }
 html { scroll-padding-top: var(--header-h); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: white; color: var(--ink); font-family: 'Nunito Variable', 'Trebuchet MS', Arial, sans-serif; font-weight: 650; line-height: 1.5; }
 ::selection { background: #ffe58f; color: #13274a; }
 button, summary, a { -webkit-tap-highlight-color: rgba(26,90,190,.12); cursor: pointer; touch-action: manipulation; }
@@ -18,6 +19,7 @@ button, a, summary, .icon { transition: transform .17s, color .17s, background-c
 .wrap { width: min(82%, 1100px); margin-inline: auto; }
 .skip { position: fixed; top: 0; left: 0; z-index: 101; padding: 16px 22px; background: white; transform: translateY(-130%); }
 .skip:focus { transform: none; }
+.mobile-nav a[aria-current=location] { color: var(--blue); }
 header { position: sticky; top: 0; background: #fff; z-index: 50; box-shadow: 0 1px 0 #142f6010; }
 header .wrap { width: min(86%,1140px); min-height: 68px; gap: 1rem; }
 .logo { gap: .48em; font-size: clamp(1.18rem,1.5vw,1.32rem); letter-spacing: -.055em; font-weight: 1000; line-height: 1; white-space: nowrap; }
@@ -26,7 +28,7 @@ header .wrap { width: min(86%,1140px); min-height: 68px; gap: 1rem; }
 .wide-nav { display: flex; gap: clamp(18px,2vw,30px); }
 .wide-nav a { position: relative; padding: .85em 0; font-size: 1rem; font-weight: 810; line-height: 1.3; white-space: nowrap; }
 .wide-nav a:after { content: ''; position: absolute; bottom: 5px; left: 2%; width: 96%; height: 4px; border-radius: 100%; background: #ffbd24; transform: scaleX(0) rotate(-2deg); transition: transform .18s; }
-.wide-nav a:hover:after, .wide-nav a[aria-current=page]:after, .wide-nav a:focus-visible:after { transform: scaleX(1) rotate(-2deg); }
+.wide-nav a:hover:after, .wide-nav a[aria-current=location]:after, .wide-nav a:focus-visible:after { transform: scaleX(1) rotate(-2deg); }
 .tools { gap: clamp(.5rem,1vw,.9rem); }
 .vision-switch, .menu-switch { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 1.09rem; }
 .vision-switch { background: #eff5fd; }
@@ -110,8 +112,8 @@ h2 { font-size: clamp(1.94rem,3vw,2.5rem); line-height: 1.1; }
 .meal-info { max-width: 35rem; }
 .meal-info p, .questions p, .contact-row { font-size: clamp(1rem,1.21vw,1.1rem); line-height: 1.58; }
 .meal-info p { margin: 1.25em 0 1.5em; }
-.parents { padding-block: clamp(46px,5vw,82px); display: grid; grid-template-columns: 35% 1fr; gap: 6%; align-items: start; }
-.parent-title h2 { display: inline-block; position: relative; margin-top: .37em; }
+.parent-faq { padding-block: 2rem clamp(38px,4vw,60px); display: grid; grid-template-columns: 35% 1fr; gap: 6%; align-items: start; }
+.parent-faq h3 { margin-top: .55em; font-size: clamp(1.55rem,2.1vw,1.85rem); line-height: 1.18; }
 .heart { color: #fc6146; position: absolute; width: .83em; height: .83em; top: -.47em; right: -.95em; transform: rotate(15deg); }
 details { border-bottom: 2px solid #e3ebf5; padding-bottom: .1rem; }
 summary { padding: 1em .05em; font-weight: 870; font-size: clamp(1.08rem,1.36vw,1.2rem); display: flex; justify-content: space-between; align-items: center; gap: 16px; line-height: 1.4; list-style: none; }
@@ -139,28 +141,24 @@ footer .wrap { gap: 1.5rem; padding: 1.4rem 0; font-size: .94rem; }
 footer .logo { font-size: 1.14rem; }
 footer p { text-align: right; }
 
-
-
 /* About */
 .about-story { background: #e7f6ff; }
-.about-story .wrap { width: 88%; padding-block: 1.5rem 3rem; grid-template-columns: 1.12fr 1fr; }
-.home-link, .story-text .inline-link, .visit-actions .inline-link {
+.about-story .wrap { width: 88%; padding-block: clamp(2rem,3.3vw,3rem) 3rem; grid-template-columns: 1.12fr 1fr; }
+.story-text .inline-link, .visit-actions .inline-link {
   display: inline-flex; align-items: center; gap: .5em; min-height: 42px;
   font-weight: 820; font-size: 1rem; color: #164daf; padding: 0;
 }
-.home-link:hover, .inline-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.home-link .icon { width: 1.05em; }
-.story-text h1 { position: relative; width: fit-content; font-size: clamp(2.6rem,4vw,3.55rem); margin: .27em 0 .55em; letter-spacing: -.045em; }
+.inline-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.story-text h2 { position: relative; width: fit-content; margin: 0 0 .65em; }
 .story-text .brush { bottom: -.15em; height: .2em; }
 .story-text p, .visit p { font-size: clamp(1rem,1.22vw,1.1rem); line-height: 1.58; }
 .story-text p + p, .story-text .inline-link { margin-top: .85rem; }
 .about-story .garden { width: 100%; }
-.visit { display: flex; gap: 2rem; align-items: center; justify-content: space-between; max-width: 1040px; padding-block: 2.4rem; }
-.visit h2 { font-size: clamp(1.7rem,2.28vw,2.15rem); margin-bottom: .5em; }
+.visit { display: flex; gap: 2rem; align-items: center; justify-content: space-between; max-width: 1040px; padding-block: 2.4rem; border-bottom: 1px solid #e3ebf5; }
+.visit h3 { line-height: 1.15; font-size: clamp(1.7rem,2.28vw,2.15rem); margin-bottom: .5em; }
 .visit p { max-width: 54ch; }
 .visit-actions { display: grid; justify-items: center; gap: .6rem; flex: none; }
 .visit-actions .button { white-space: nowrap; }
-.site:has(.about-page) footer { border-top: 1px solid #e3ebf5; }
 
 @media(max-width:1199px){
   :root { --panel: 94%; }
@@ -170,7 +168,7 @@ footer p { text-align: right; }
   .tools { gap: .45rem; }
   .hero-actions .button { padding: .74em 1em; }
   .hero-copy { width: 47%; }
-  .parents { grid-template-columns: 36% 1fr; }
+  .parent-faq { grid-template-columns: 36% 1fr; }
 }
 @media(max-width:1023px){
   .wide-nav { display: none; }
@@ -197,13 +195,12 @@ footer p { text-align: right; }
   .group h3 { font-size: 1.52rem; }
   .food .split { grid-template-columns: 39% 1fr; }
   .breakfast .spot { width: 86%; }
-  .parents { display: block; }
-  .parent-title { margin-bottom: 1.4rem; }
-  .parent-title h2 { margin: 0; }
+  .parent-faq { display: block; }
+  .parent-faq h3 { margin: 0 0 .5em; }
   .contacts .split { grid-template-columns: 53% 1fr; column-gap: 2%; }
   .map-links { gap: 1rem; }
   .copy { font-size: .94rem; }
-  .about-story .wrap { width: 90%; grid-template-columns: 1.3fr 1fr; column-gap: 3%; padding-block: .9rem 2rem; }
+  .about-story .wrap { width: 90%; grid-template-columns: 1.3fr 1fr; column-gap: 3%; padding-block: 1.8rem 2rem; }
   .visit { padding-block: 1.8rem; }
 
 }
@@ -223,9 +220,8 @@ footer p { text-align: right; }
   :root { --panel: 100%; --header-h: 60px; }
   header .wrap { min-height: 60px; gap: .25rem; }
   .about-story, .intro { margin: 0; border-radius: 0; }
-  .about-story .wrap { display: flex; flex-direction: column; padding-block: .65rem 1.7rem; }
+  .about-story .wrap { display: flex; flex-direction: column; padding-block: 1.7rem; }
   .about-story .garden { width: min(74%,305px); margin-top: .3rem; }
-  .story-text h1 { font-size: 2.25rem; }
   .story-text p + p, .story-text .inline-link { margin-top: .68rem; }
   .visit { display: block; padding-block: 1.4rem; }
   .visit-actions { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .8rem 1.3rem; }
@@ -257,8 +253,7 @@ footer p { text-align: right; }
   .breakfast .spot { width: min(46vw,196px); margin-bottom: 1.25rem; }
   .meal-info { text-align: center; }
   .meal-info p { margin-block: 1rem 1.35rem; }
-  .parents { padding-block: 2.5rem; }
-  .parent-title { margin-bottom: 1.4rem; }
+  .parent-faq { padding-block: 1.5rem 2.5rem; }
   summary { font-size: 1.035rem; padding-block: .8em; }
   .meal-info p, .questions p, .contact-row { font-size: 1rem; }
   .questions p { padding-right: .9rem; }
@@ -324,8 +319,7 @@ footer p { text-align: right; }
 .vision { --ink: #050505; --blue: #002f8c; --berry: #941a00; }
 .vision .wide-nav { gap: 1.25vw; }
 .vision .about-story { background: white; border-radius: 0; border-bottom: 2px solid black; }
-.vision .story-text p, .vision .visit p, .vision .home-link, .vision .inline-link { font-size: 1.3rem; }
-.vision .story-text h1 { font-size: clamp(2.5rem,5vw,4rem); }
+.vision .story-text p, .vision .visit p, .vision .inline-link { font-size: 1.3rem; }
 .vision .visit { flex-wrap: wrap; }
 .vision .story-text { min-width: 0; }
 .vision .visit-actions { max-width: 100%; }

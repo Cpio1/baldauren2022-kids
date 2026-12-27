@@ -40,6 +40,10 @@ jobs:
       - name: Check exported files
         run: |
           test -s out/index.html
+          for section in about groups food parents contacts; do
+            grep -q "id=\"$section\"" out/index.html
+            grep -q "href=\"#$section\"" out/index.html
+          done
           test -s out/about/index.html
           test -d out/_next/static
           test -s out/assets/meadow.webp

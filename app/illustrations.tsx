@@ -2,6 +2,18 @@ import {base} from './content';
 
 const paths = {
   home: <path d="M3 10 12 2l9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>,
+  sprout: <path d="M12 21v-4C12 11 8 9 3 10c0 5 3 7 9 7Zm0-2v-7c0-6 4-8 10-9-.4 6-2 10-10 10Z"/>,
+  sun: <><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></>,
+  gem: <path d="m2 9 5-6h10l5 6-10 12Zm0 0h20M9 4 7 9l5 12 5-12-2-5"/>,
+  beads: <><circle cx="7" cy="16" r="4.3"/><circle cx="17" cy="7" r="4.3"/><circle cx="17.8" cy="17.8" r="2.6"/><circle cx="6.3" cy="5.8" r="2.3"/></>,
+  scissors: <><circle cx="6" cy="6" r="3.5"/><circle cx="6" cy="18" r="3.5"/><path d="m9 8 12 11M9 16 21 5"/></>,
+  medicine: <path d="M4 20a5.4 5.4 0 0 1 0-8l8-8a5.66 5.66 0 0 1 8 8l-8 8a5.4 5.4 0 0 1-8 0ZM8 8l8 8"/>,
+  device: <><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></>,
+  moon: <path d="M21 14A10 10 0 0 1 10 3a9.4 9.4 0 1 0 11 11ZM17 3v5m-2.5-2.5h5"/>,
+  shirt: <path d="M8 3 2 6l2 6 3-1v10h10V11l3 1 2-6-6-3a4 4 0 0 1-8 0Z"/>,
+  pulse: <path d="M4 13C-3 4 8-1 12 6c4-7 15-2 8 7l-8 8-5-5m-5-4h6l2-3 3 6 2-3h3"/>,
+  chat: <path d="M12 3C6 3 2 6.7 2 11.5a8 8 0 0 0 3 6L4 22l6-2a10 10 0 1 0 2-17Zm-5 7h10M7 14h6"/>,
+  down: <path d="m6 9 6 6 6-6"/>,
   eye: <><path d="M2 12Q6 4.5 12 4.5T22 12Q18 19.5 12 19.5T2 12Z"/><circle cx="12" cy="12" r="3.4"/></>,
   menu: <path d="M3 5h18M3 12h18M3 19h18"/>,
   close: <path d="m6 6 12 12M6 18 18 6"/>,
