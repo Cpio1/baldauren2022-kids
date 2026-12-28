@@ -154,16 +154,24 @@ export function SiteShell({ children }: { children: ReactNode }) {
       const height = header.current!.offsetHeight;
       const marker = height + (window.innerHeight-height) * .18;
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (atEnd) {
+        // On tall screens the last two links can share the same scroll position.
+        const anchor = targets.find(section => section.id === location.hash.slice(1));
+        setActive(anchor && anchor.getBoundingClientRect().top >= height - 2 ? anchor.id : 'contacts');
+        return;
+      }
       const current = targets.filter(section => section.getBoundingClientRect().top <= marker).pop();
-      setActive(atEnd ? 'contacts' : current?.id ?? '');
+      setActive(current?.id ?? '');
     };
     const resize = new ResizeObserver(locate);
     resize.observe(header.current!);
     resize.observe(document.body);
     window.addEventListener('scroll', locate, {passive:true});
+    window.addEventListener('hashchange', locate);
     return () => {
       resize.disconnect();
       window.removeEventListener('scroll', locate);
+      window.removeEventListener('hashchange', locate);
     };
   },[]);
 

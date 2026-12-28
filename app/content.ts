@@ -6,12 +6,14 @@ export const phone = '+7 707 761 12 37';
 export const tel = 'tel:+77077611237';
 export const instagram = 'https://www.instagram.com/bal_dauren2022/';
 export const map = 'https://2gis.kz/almaty/search/' + encodeURIComponent('село Рахат, Енбекшиказахский район, Коксай, Виноградная, 58');
-export const sections = ['about','groups','food','parents','contacts'];
+export const documentsUrl = 'https://drive.google.com/drive/folders/1k-Cc2T8OK39eDcnW1pgtf2IXQMst5EaS?usp=sharing';
+export const sections = ['about','groups','food','parents','documents','contacts'];
 export const groupNames = ['Балапан','Ақбота','Күншуақ'];
 export const content = {
   kk: {
     title:'Балдәурен 2022 | Рахат ауылындағы бөбекжай-балабақша',
-    nav:['Біз туралы','Топтар','Тамақтану','Ата-аналарға','Байланыс'],
+    nav:['Біз туралы','Топтар','Тамақтану','Ата-аналарға','Құжаттар','Байланыс'],
+    documentsLink:'Google Drive-та ашу', documentsHint:'Жаңа қойындыда ашылады',
     skip:'Мазмұнға өту', top:'Беттің басына оралу', menu:'Мәзір', close:'Мәзірді жабу',
     vision:'Нашар көретіндерге арналған нұсқа', defaultView:'Қалыпты нұсқаға оралу',
     place:'Рахат ауылы, Алматы облысы',
@@ -47,7 +49,8 @@ export const content = {
   },
   ru: {
     title:'Балдәурен 2022 | Ясли-сад в селе Рахат',
-    nav:['О нас','Группы','Питание','Родителям','Контакты'],
+    nav:['О нас','Группы','Питание','Родителям','Документация','Контакты'],
+    documentsLink:'Открыть в Google Drive', documentsHint:'Откроется в новой вкладке',
     skip:'К содержанию', top:'В начало страницы', menu:'Меню', close:'Закрыть меню',
     vision:'Версия для слабовидящих', defaultView:'Вернуться к обычной версии',
     place:'Село Рахат, Алматинская область',

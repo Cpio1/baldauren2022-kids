@@ -40,7 +40,7 @@ jobs:
       - name: Check exported files
         run: |
           test -s out/index.html
-          for section in about groups food parents contacts; do
+          for section in about groups food parents documents contacts; do
             grep -q "id=\"$section\"" out/index.html
             grep -q "href=\"#$section\"" out/index.html
           done

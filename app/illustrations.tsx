@@ -28,6 +28,7 @@ const paths = {
   copy:<><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2.5 2.5 0 0 0-2.5-2.5H5A2.5 2.5 0 0 0 2.5 5v8.5A2.5 2.5 0 0 0 5 16"/></>,
   check:<path d="m4 12 5 5 11-11"/>,
   plus:<path d="M4 12h16M12 4v16"/>,
+  external:<path d="M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/>,
 };
 
 export function Icon({name}:{name:keyof typeof paths}) {
@@ -45,6 +46,33 @@ export function Name() {
 export function Brush() {
   return <svg aria-hidden="true" className="brush" viewBox="0 0 212 22" fill="currentColor" preserveAspectRatio="none">
     <path d="M1 17c21-7 63-13 99-15C136 .1 185 2 206 8l-4 1 9 3-11-.4c6 2 7 3 7 3-55-7-112-6-166 .3l-28 4 6-2-18 2 6-2Z"/><path d="M12 21C70 8 136 5 189 14 138 9 78 11 12 21Z"/>
+  </svg>;
+}
+
+export function Folder() {
+  return <svg className="folder" aria-hidden="true" viewBox="0 0 268 194" fill="none">
+    <path fill="#aff0dc" d="M35 102C24 45 96 28 150 33c68 7 103 46 82 97-18 43-89 58-136 41-33-12-54-29-61-69Z"/>
+    <ellipse cx="133" cy="173" rx="78" ry="8" fill="#92d9c8"/>
+    <g transform="rotate(-5 135 108)" strokeLinejoin="round" strokeLinecap="round">
+      <path fill="#ed9426" d="M53 58q0-11 11-11h36q6 0 10 5l9 10h76q11 0 11 11v82q0 12-12 12H69q-13 0-13-12Z"/>
+      <rect x="73" y="36" width="115" height="113" rx="7" fill="#78b7ff" transform="rotate(-8 130 93)"/>
+      <g transform="rotate(12 137 94)">
+        <rect x="83" y="25" width="108" height="115" rx="7" fill="white"/>
+        <path d="M100 46h34" stroke="#448bf0" strokeWidth="7"/>
+        <path d="M100 61h71m-71 13h52" stroke="#afd8fc" strokeWidth="5"/>
+        <path d="M161 38V22a7 7 0 0 1 14 0v17a4 4 0 0 1-8 0V25" stroke="#fa694e" strokeWidth="4"/>
+      </g>
+      <path d="M56 157 45 89q-2-11 9-11h53q6 0 10 5l6 7h88q10 0 8 11l-12 56q-2 11-13 11H69q-11 0-13-11Z" fill="#ffbf32"/>
+      <path d="M48 87q0-6 7-6h49q6 0 10 4l7 8h90q7 0 5 8l-11 51q-2 8-12 8H68q-8 0-10-8Z" fill="#ffdc68"/>
+      <path d="M101 137a30 30 0 0 1 60 0" stroke="#ff7456" strokeWidth="8"/>
+      <path d="M109 137a22 22 0 0 1 44 0" stroke="#fff9e9" strokeWidth="8"/>
+      <path d="M117 137a14 14 0 0 1 28 0" stroke="#479bfa" strokeWidth="8"/>
+      <path fill="white" d="M94 145a6 6 0 0 1 0-12 9 9 0 0 1 17 1 6 6 0 0 1 1 11Zm57 0a6 6 0 0 1 0-12 9 9 0 0 1 17 1 6 6 0 0 1 1 11Z"/>
+    </g>
+    <path fill="#ff7655" d="M32 21q2 14 13 15-11 2-13 15-2-13-13-15 11-1 13-15Z"/>
+    <path fill="#3987eb" d="M242 108q2 11 11 12-9 2-11 13-1-11-10-13 9-2 10-12Z"/>
+    <path stroke="#ffab1b" strokeWidth="5" strokeLinecap="round" d="m216 42 8-15m2 25 17-7"/>
+    <circle cx="23" cy="132" r="5" fill="#5aa2ff"/>
   </svg>;
 }
 

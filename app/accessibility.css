@@ -54,11 +54,11 @@
 .vision *, .vision *::before, .vision *::after { animation: none !important; transition: none !important; }
 .vision :is(main,footer,nav) *, .vision .skip { letter-spacing: var(--spacing); }
 .vision :is(main,footer,nav) :focus-visible, .vision header .wrap :focus-visible { outline-color: var(--text); }
-.vision :is(header,footer,.skip,.intro,.about-story,.contacts,.food,.mobile-nav,.language,.pace,.pace-option,.reminder-mark) {
+.vision :is(header,footer,.skip,.intro,.about-story,.documents,.contacts,.food,.mobile-nav,.language,.pace,.pace-option,.reminder-mark) {
   color: var(--text); background: var(--surface); box-shadow: none;
 }
 .vision :is(header,main>section) { border-bottom: 2px solid var(--text); }
-.vision :is(.wave,.heart,.plane,.stamp,.brush,.pace-dot,.pace-intro .rainbow),
+.vision :is(.wave,.heart,.plane,.folder,.stamp,.brush,.pace-dot,.pace-intro .rainbow),
 .vision .intro::before, .vision .group::before, .vision .fact::after, .vision .meals span::before,
 .vision .pace-intro::before, .vision .pace-intro::after { display: none; }
 .vision img { filter: grayscale(1); }

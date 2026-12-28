@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { base, groupNames, instagram, map, phone, tel } from './content';
-import { Brush, Icon, Plane, Wave } from './illustrations';
+import { base, documentsUrl, groupNames, instagram, map, phone, tel } from './content';
+import { Brush, Folder, Icon, Plane, Wave } from './illustrations';
 import { useCopy } from './site-shell';
 import AboutSection from './about-section';
 import ParentsSection from './parents-section';
@@ -104,6 +104,20 @@ export default function Home() {
       <Wave/>
     </section>
     <ParentsSection/>
+    <section id="documents" aria-labelledby="documents-title" className="documents relative">
+      <Wave top/>
+      <div className="wrap">
+        <Folder/>
+        <div className="documents-copy">
+          <h2 id="documents-title">{t.nav[4]}<Brush/></h2>
+          <a className="button primary" href={documentsUrl} target="_blank" rel="noopener noreferrer" title={t.documentsHint}>
+            <span>{t.documentsLink}<span className="sr-only"> ({t.documentsHint})</span></span>
+            <Icon name="external"/>
+          </a>
+        </div>
+      </div>
+      <Wave/>
+    </section>
     <section id="contacts" aria-labelledby="contact-title" className="contacts relative">
       <Wave top/>
       <div className="wrap split">
