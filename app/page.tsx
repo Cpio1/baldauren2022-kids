@@ -9,9 +9,9 @@ import ParentsSection from './parents-section';
 
 const factIcons = ['clock','people','book','fork'] as const;
 
-function Spot({index}:{index:number}) {
+function Spot({index,meal=false}:{index:number; meal?:boolean}) {
   return <div className={'spot spot-'+index} aria-hidden="true">
-    <img width="1254" height="1254" loading="lazy" src={base+'/assets/friends.webp'} alt=""/>
+    <img width={meal?800:1254} height={meal?800:1254} loading="lazy" src={base+(meal?'/assets/meals.webp':'/assets/friends.webp')} alt=""/>
   </div>;
 }
 
@@ -87,10 +87,16 @@ export default function Home() {
     </section>
     <section id="food" aria-labelledby="food-title" className="food relative">
       <Wave top/>
-      <div className="wrap split">
-        <div className="breakfast"><Spot index={3}/></div>
+      <div className="wrap">
+        <h2 id="food-title">{t.meals}</h2>
+        <ol className="meals" role="list">
+          {t.mealNames.map((name,i)=>
+            <li key={i}>
+              <Spot index={i} meal/>
+              <span>{name}</span>
+            </li>)}
+        </ol>
         <div className="meal-info">
-          <h2 id="food-title">{t.meals}</h2>
           <p>{t.foodText}</p>
           <Call>{t.menuLink}</Call>
         </div>

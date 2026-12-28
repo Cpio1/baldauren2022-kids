@@ -1,0 +1,185 @@
+/* The toolbar keeps its own scale so the controls remain reachable at 200%. */
+.scheme-paper { --surface: #fff; --text: #080808; }
+.scheme-inverse { --surface: #080808; --text: #fff; }
+.scheme-blue { --surface: #bde4ff; --text: #062e58; }
+.scheme-yellow { --surface: #ffea52; --text: #111; }
+.reader { background: #13274a; color: white; padding: .45rem 3% .85rem; max-height: 48vh; max-height: 48dvh; overflow-y: auto; overscroll-behavior: contain; }
+.reader-inner { max-width: 1150px; margin: auto; }
+.reader-head, .reader-head h2, .reader-options, .reader fieldset div { display: flex; align-items: center; gap: .5rem; }
+.reader-head { position: sticky; top: -.45rem; z-index: 1; padding-block: .2rem .45rem; background: #13274a; }
+.reader-head h2 { font-size: 1.1rem; line-height: 1.25; letter-spacing: 0; margin-right: auto; }
+.reader-head h2:focus { outline: none; }
+.reader-head .icon-eye { color: #ffda64; }
+.reader-options { justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .65rem 1rem; }
+.reader legend { font-weight: 800; font-size: .98rem; margin-bottom: .25rem; }
+.reader button {
+  font-size: 1rem; font-weight: 820; line-height: 1.2; min-height: 40px;
+  padding: .48em .76em; border: 2px solid #bbcbe1; border-radius: .75rem;
+}
+.reader button:hover { border-color: #ffda64; }
+.reader button[aria-pressed=true], .reader-reset { color: #13274a; background: #ffda64; border-color: #ffda64; }
+.reader .reader-close { display:grid; place-items:center; padding: .4rem; width: 40px; flex: none; }
+.reader button.swatch { background: var(--surface); color: var(--text); }
+.reader .swatch[aria-pressed=true] { box-shadow: 0 0 0 3px #ffb619; text-decoration: underline; }
+.reader button:focus-visible { outline: 3px dashed white; outline-offset: 3px; }
+@media(max-width:1130px) {
+  .reader-options { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1rem; }
+  .reader fieldset button { flex: 1; padding-inline:.25rem; }
+}
+@media(max-width:700px) {
+  .reader { padding: .45rem 4% .5rem; max-height: 51vh; max-height: 51dvh; }
+  .reader-head { padding-block: .1rem .35rem; }
+  .reader-head h2 { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .reader .reader-reset { flex: 1; }
+  .reader-options { grid-template-columns: minmax(0,1fr); row-gap: .36rem; }
+  .reader fieldset div { gap: .4rem; }
+  .reader button { padding-inline: .24em; font-size: .96rem; }
+  .reader legend { margin-bottom: .2rem; }
+}
+@media(max-height:460px) {
+  .reader-head { position: static; }
+  .reader { max-height: 55dvh; }
+}
+
+/* Manual reading mode. Keep text and functional icons even with pictures off. */
+.vision {
+  --ink: var(--text); --blue: var(--text); --berry: var(--text);
+  --type: 1.125rem; --spacing: normal;
+  color: var(--text); background: var(--surface); overflow-wrap: anywhere;
+}
+.vision.size-150 { --type: 1.6875rem; }
+.vision.size-200 { --type: 2.25rem; }
+.vision.gap-medium { --spacing: .06em; --heading-gap:.025em; }
+.vision.gap-wide { --spacing: .12em; --heading-gap:.04em; }
+.vision *, .vision *::before, .vision *::after { animation: none !important; transition: none !important; }
+.vision :is(main,footer,nav) *, .vision .skip { letter-spacing: var(--spacing); }
+.vision :is(main,footer,nav) :focus-visible, .vision header .wrap :focus-visible { outline-color: var(--text); }
+.vision :is(header,footer,.skip,.intro,.about-story,.contacts,.food,.mobile-nav,.language,.pace,.pace-option,.reminder-mark) {
+  color: var(--text); background: var(--surface); box-shadow: none;
+}
+.vision :is(header,main>section) { border-bottom: 2px solid var(--text); }
+.vision :is(.wave,.heart,.plane,.stamp,.brush,.pace-dot,.pace-intro .rainbow),
+.vision .intro::before, .vision .group::before, .vision .fact::after, .vision .meals span::before,
+.vision .pace-intro::before, .vision .pace-intro::after { display: none; }
+.vision img { filter: grayscale(1); }
+.vision.no-images :is(img,.spot) { display: none; }
+.vision :is(.wide-nav,.tools) { gap: .55rem; }
+.vision :is(.wide-nav a,.mobile-nav a,.logo,.wordmark span) { color: inherit; }
+.vision :is(.wide-nav a,.mobile-nav a) { font-size: 1.1rem; text-decoration: underline; text-underline-offset: .2em; }
+.vision .wide-nav a::after { display:none; }
+.vision .logo { letter-spacing: -.03em; }
+.vision .language { padding: 0; border-radius: 0; gap: 3px; }
+.vision header .wrap button { border: 2px solid currentColor; min-height: 40px; background: var(--surface); color: var(--text); }
+.vision header .wrap button[aria-pressed=true], .vision .mobile-nav a[aria-current], .vision .wide-nav a[aria-current] {
+  color: var(--surface); background: var(--text); border-color: var(--text);
+}
+.vision :is(main,footer) { font-size: var(--type); line-height: 1.6; }
+.vision main :is(p,a,button,summary,dt,dd,.age,.group-text,.meals span,.guide-caption,.contact-row),
+.vision footer .wrap { font-size: var(--type); line-height: 1.5; }
+.vision main :is(.description,.meal-info p,.story-text p,.questions p,.guide-panel p,.visit p) { line-height: 1.6; }
+.vision main :is(.location,.fact dt,.contact-row,.inline-link,.copy,.contact-row .icon,.location .icon,.guide-tabs .icon,.reminder-mark,h1,summary:hover) { color: inherit; }
+.vision main :is(a:not(.button),.copy) { text-decoration: underline; text-underline-offset: .16em; }
+.vision main :is(button,.button,.group .age,summary .icon) {
+  color: var(--text); background: var(--surface); box-shadow: none; border: 2px solid currentColor;
+}
+.vision main :is(.button,.copy,.guide-tabs button,.pace-option button) {
+  white-space: normal; border-radius: .8rem; padding: .42em .65em; max-width: 100%; min-height: 44px; transform: none;
+}
+.vision main button:is([aria-selected=true],[aria-expanded=true]):not(:disabled),
+.vision main a.button.primary, .vision main .reminders .reminder-mark b {
+  background: var(--text); color: var(--surface); border-color: var(--text);
+}
+.vision .guide-tabs [aria-selected=true] .icon { color: var(--surface); }
+.vision main :is(a,button,summary):hover { text-decoration: underline; }
+.vision main h1 { font-size: min(10vw,calc(var(--type)*2.8)); line-height: 1.2; }
+.vision main h2 { font-size: calc(var(--type)*1.66); line-height: 1.22; max-width: 100%; }
+.vision main h3 { font-size: calc(var(--type)*1.2); line-height: 1.3; }
+.vision main :is(.year,.age) { color: inherit; font-size: 1em; }
+.vision .intro { margin-top: 0; border-radius: 0; display: flex; flex-direction: column-reverse; }
+.vision .intro .wrap { width: 94%; min-height: 0; padding-block: 1.55rem; }
+.vision .hero-copy { width: 100%; }
+.vision .intro .meadow {
+  position: static; width: min(100%,900px); height: auto; margin: 0 auto; object-fit: contain; mask-image: none;
+}
+.vision .facts { gap: 1.2rem; }
+.vision .fact { width: 100%; padding: 0; text-align: center; }
+.vision .about-story, .vision .pace { border-radius: 0; }
+.vision .visit { flex-wrap: wrap; border-color: var(--text); }
+.vision .visit-actions { max-width: 100%; }
+.vision :is(.story-text,.meal-info,.group-text,.contact-info,.reminders li div) { min-width: 0; }
+.vision .group { display: block; text-align: center; min-height: 0; }
+.vision .group .spot { width: min(52%,145px); }
+.vision .group .age { top: auto; padding: .05em .5em; transform:none; }
+.vision .meals span { padding-inline: 0; }
+.vision .meals .spot { width: min(78%,160px); }
+.vision .meal-info { flex-wrap: wrap; text-align: center; }
+.vision .meal-info .button { flex: 0 1 auto; }
+.vision .pace { border: 2px solid var(--text); padding: 1rem; }
+.vision .pace-intro { padding: 0; }
+.vision .pace-option p { padding: .6em 0; }
+.vision main .pace-option:has([aria-expanded=true]) { background: var(--surface); box-shadow: none; }
+.vision :is(details,.reminders li) { border-color: var(--text); }
+.vision main .reminders li:nth-child(n) .reminder-mark { font-size: 1.3rem; background: var(--surface); color: var(--text); }
+.vision .parent-faq { display: block; }
+.vision .contact-row { max-width: 100%; }
+.vision .contact-row span { min-width: 0; }
+.vision.no-images :is(.contacts,.about-story) .split { display: block; }
+.vision .contact-info textarea { background: var(--surface); color: var(--text); font-size: 1em; }
+.vision:not(.size-100) :is(.split,.adaptation,.reminders) { display: block; }
+.vision:not(.size-100) .garden { margin-inline: auto; }
+.vision.size-150 :is(.meals,.facts), .vision.size-200 :is(.meals,.facts) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media(min-width:1200px) {
+  .vision.size-150 :is(.meals,.facts) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+.vision:not(.size-100) .guide-tabs { grid-template-columns: 1fr; }
+.vision:not(.size-100) .guide-tabs button { flex-direction: row; }
+.vision:not(.size-100) footer .wrap { flex-direction: column; }
+@media(max-width:1350px) {
+  .vision .wide-nav { display: none; }
+  .vision .menu-switch { display: grid; }
+  .vision .mobile-nav:not([hidden]) {
+    position: absolute; top: 100%; left: 0; display: grid; width: 100%;
+    max-height: calc(100vh - var(--header-h)); max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto; overscroll-behavior: contain; background: var(--surface);
+    padding: .5rem 5%; border-block: 2px solid var(--text);
+  }
+  .vision .mobile-nav a { padding: .65rem .45rem; font-size: min(1.45rem,var(--type)); }
+  .vision .mobile-call { display: flex; align-items: center; gap: .45em; }
+}
+@media(max-width:1023px) {
+  .vision :is(.split,.adaptation,.reminders) { display:block; }
+  .vision .garden { margin-inline:auto; }
+  .vision .guide-tabs { grid-template-columns: 1fr; }
+  .vision .guide-tabs button { flex-direction: row; }
+  .vision :is(.group-list,.meals,.facts) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:640px) {
+  .vision header .rainbow { display: none; }
+  .vision header .tools { gap: .2rem; }
+  .vision .group-list, .vision:not(.size-100) :is(.meals,.facts) { grid-template-columns: 1fr; }
+  .vision main h2 { font-size: min(10.5vw,calc(var(--type)*1.5)); }
+  .vision main h3 { font-size: min(10vw,calc(var(--type)*1.15)); }
+  .vision main h1 { font-size: min(11vw,calc(var(--type)*2.2)); }
+  .vision main :is(h1,h2,h3) { letter-spacing: var(--heading-gap,normal); }
+  .vision.no-images .meals { gap: .25rem; }
+  .vision .meals li { min-width: 0; }
+  .vision main .meals span { max-width: 100%; }
+  .vision:not(.size-100) main :is(.button,.copy,.guide-tabs button,.pace-option button,.contact-row,.inline-link) {
+    flex-wrap: wrap; justify-content: center; padding-inline: .28em; text-align: center;
+  }
+  .vision:not(.size-100) main :is(.inline-link,.button,.contact-row,.copy,.guide-tabs button) .icon { display: none; }
+  .vision:not(.size-100) :is(.map-links,.visit-actions) { justify-content: center; }
+  .vision:not(.size-100) main .contact-row { margin-inline:auto; }
+  .vision:not(.size-100) .reminders li { display: block; }
+  .vision:not(.size-100) .reminder-mark { margin-bottom: .8rem; }
+  .vision .facts { gap: .5rem; }
+  .vision .hero-actions { flex-direction: column; }
+  .vision .contact-row { gap: .35em; }
+  .vision .copy { gap: .22em; }
+  .vision .questions p { padding-right: 0; }
+  .vision .pace { padding: .6rem; }
+  .vision .visit-actions { justify-content: center; }
+  .vision .contact-row .icon { width: 1em; }
+  .vision .group-list { gap: 1.5rem; }
+  .vision .intro .wrap { width: 90%; }
+}

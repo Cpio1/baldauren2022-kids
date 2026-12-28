@@ -182,17 +182,3 @@
   .reminder-mark { width: 2.72rem; font-size: 1.05rem; }
   .reminder-mark b { font-size: .8rem; width: 1.28rem; line-height: 1.28rem; }
 }
-.vision .guide-panel p, .vision .guide-tabs button, .vision .pace-option button, .vision .guide-panel h3 { font-size: 1.3rem; }
-.vision .guide-tabs button { border: 2px solid black; box-shadow: none; }
-.vision .guide-tabs [aria-selected=true] { background: black; }
-.vision .pace { background: white; border-radius: 0; border: 2px solid black; padding: 1rem; }
-.vision .pace-intro { padding: 0; }
-.vision .pace-intro::before, .vision .pace-intro::after, .vision .pace .rainbow, .vision .pace-dot { display: none; }
-.vision .pace-option [aria-expanded=true] { text-decoration: underline; color: black; }
-.vision .pace-option p { padding-inline: .5rem; }
-.vision .reminder-mark { color: black; }
-@media (max-width: 1023px) {
-  .vision .adaptation, .vision .reminders { display: block; }
-  .vision .guide-tabs { grid-template-columns: 1fr; gap: .7rem; }
-  .vision .guide-tabs button { flex-direction: row; padding-inline: .6em; }
-}

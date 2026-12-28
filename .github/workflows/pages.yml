@@ -47,6 +47,7 @@ jobs:
           test -s out/about/index.html
           test -d out/_next/static
           test -s out/assets/meadow.webp
+          test -s out/assets/meals.webp
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./out
