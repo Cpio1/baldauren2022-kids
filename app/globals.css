@@ -175,8 +175,13 @@ address { font-style: normal; }
 .address:hover span, .copy:hover { text-decoration: underline; text-underline-offset: .2em; }
 .map-links { margin-top: 1.9rem; gap: 1.2rem 1.75rem; }
 .copy { min-height: 44px; }
+.copy-short { display: none; }
 .contact-info textarea { padding: .7em; border: 2px solid currentColor; width: 100%; margin-top: 1em; }
-.garden { width: min(100%,460px); justify-self: center; }
+.contact-map {
+  display: block; width: 100%; min-width: 0; height: clamp(310px, 29vw, 390px);
+  border: 6px solid #fff; border-radius: 28px; background: #fff;
+  box-shadow: 0 8px 22px #204c801a;
+}
 footer .wrap { gap: 1.5rem; padding: 1.4rem 0; font-size: .94rem; }
 footer .logo { font-size: 1.14rem; }
 footer p { text-align: right; }
@@ -193,7 +198,28 @@ footer p { text-align: right; }
 .story-text .brush { bottom: -.15em; height: .2em; }
 .story-text p, .visit p { font-size: clamp(1rem,1.22vw,1.1rem); line-height: 1.58; }
 .story-text p + p, .story-text .inline-link { margin-top: .85rem; }
-.about-story .garden { width: 100%; }
+.yard-print {
+  position: relative; display: block; width: 98%; max-width: 480px; margin-inline: auto;
+  border-radius: 26px; padding: 7px; background: white; cursor: zoom-in;
+  box-shadow: 0 6px 0 #c2dfef, 0 12px 24px #163f721f; transform: rotate(1.5deg);
+}
+.yard-print img { width: 100%; height: auto; border-radius: 20px; }
+.yard-print::before {
+  content: ''; position: absolute; width: 24%; height: clamp(19px, 2vw, 28px); top: -2%; left: 38%;
+  background: repeating-linear-gradient(115deg,#ffcf4d 0 7px,#ffdc70 7px 13px);
+  transform: rotate(-6deg); opacity: .92;
+}
+.yard-zoom, .yard-viewer button {
+  position: absolute; right: 16px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; color: var(--ink); box-shadow: 0 3px 12px #0b316438;
+}
+.yard-zoom { bottom: 16px; width: 38px; height: 38px; }
+@media (hover:hover) { .yard-print:hover { transform: rotate(0); } }
+html:has(.yard-viewer[open]) { overflow: hidden; }
+.yard-viewer { margin: auto; padding: 0; border: 0; background: transparent; max-width: 95vw; max-height: 92dvh; border-radius: 18px; }
+.yard-viewer::backdrop { background: #081b3bdb; }
+.yard-viewer img { width: auto; max-width: 95vw; max-height: 92dvh; height: auto; object-fit: contain; }
+.yard-viewer button { width: 44px; height: 44px; top: 12px; right: 12px; }
 .visit { display: flex; gap: 2rem; align-items: center; justify-content: space-between; max-width: 1040px; padding-block: 2.4rem; border-bottom: 1px solid #e3ebf5; }
 .visit h3 { line-height: 1.15; font-size: clamp(1.7rem,2.28vw,2.15rem); margin-bottom: .5em; }
 .visit p { max-width: 54ch; }
@@ -259,7 +285,14 @@ footer p { text-align: right; }
   header .wrap { min-height: 60px; gap: .25rem; }
   .about-story, .intro { margin: 0; border-radius: 0; }
   .about-story .wrap { display: flex; flex-direction: column; padding-block: 1.7rem; }
-  .about-story .garden { width: min(56%,210px); margin-top: .3rem; }
+  .site:not(.vision) .story-text { display: contents; }
+  .site:not(.vision) .story-text :is(h2,p:first-of-type) { order: -2; align-self: flex-start; }
+  .site:not(.vision) .story-text .inline-link { align-self: flex-start; }
+  .site:not(.vision) .yard-print { order: -1; }
+  .site:not(.vision) .about-story .wrap { align-items: stretch; }
+  .yard-print { width: min(94%,360px); margin-block: 1rem .85rem; padding: 5px; border-radius: 21px; }
+  .yard-print img { border-radius: 16px; aspect-ratio: 16/9; object-fit: cover; object-position: center 48%; }
+  .yard-zoom { width: 34px; height: 34px; bottom: 11px; right: 11px; }
   .about-story .story-text p, .visit p { line-height: 1.45; }
   .visit h3 { font-size: 1.4rem; }
   .visit-actions .inline-link { min-height: 36px; }
@@ -301,7 +334,12 @@ footer p { text-align: right; }
   .contacts { padding: 2.6rem 0 1.1rem; }
   .map-links { margin-top: 1.45rem; }
   .map-links .button { padding-inline: 1.1rem; }
-  .garden { width: min(84%,360px); margin-top: 1.3rem; }
+  .contact-map { height: clamp(240px, 33svh, 315px); margin-top: 1.4rem; border-width: 4px; border-radius: 20px; }
+  .site:not(.vision) .contacts .contact-row { line-height: 1.4; margin-block: .55rem; }
+  .site:not(.vision) .map-links { align-items: center; gap: .6rem 1rem; margin-top: 1rem; }
+  .site:not(.vision) .map-links .button { padding-inline: .9em; }
+  .site:not(.vision) .copy-full { display: none; }
+  .site:not(.vision) .copy-short { display: inline; }
   footer .wrap { flex-direction: column; gap: 1rem; }
   footer p { text-align: center; }
 }
@@ -339,6 +377,11 @@ footer p { text-align: right; }
   .fact dt { font-size: .85rem; }
   .map-links { column-gap: .95rem; }
   .copy { gap: .3em; }
+  .site:not(.vision) .map-links .button { font-size: .94rem; padding-inline: .75em; }
+  .site:not(.vision) .map-links { column-gap: .75rem; }
+}
+@media(max-width:389px) {
+  .site:not(.vision) .map-links .icon-map { display: none; }
 }
 @media(max-width:374px){
   header .logo { font-size: 1rem; }
@@ -355,14 +398,17 @@ footer p { text-align: right; }
   .plane { left: -2%; top: -1.3rem; }
   .group-text p { font-size: .94rem; }
   .group h3 { font-size: 1.55rem; }
-  .map-links { flex-direction: column; align-items: flex-start; }
+  .site:not(.vision) .map-links { gap: .5rem .65rem; }
+  .site:not(.vision) .map-links .button { padding-inline: .7em; font-size: .94rem; }
+  .site:not(.vision) .map-links .copy { font-size: .94rem; }
 }
 @media(max-width:479px) and (max-height:720px){
   .site:not(.vision) .meals .spot { width: min(27vw,14svh); }
   .site:not(.vision) .meals { gap: .58rem 1rem; margin-block: .8rem 1rem; }
   .site:not(.vision) .meal-info p { line-height: 1.42; }
-  .site:not(.vision) .contacts .garden { width: min(61%,189px); margin-top: .5rem; }
+  .site:not(.vision) .contact-map { height: 215px; margin-top: .8rem; }
   .site:not(.vision) .contacts { padding-block: 2rem .7rem; }
-  .map-links { margin-top: 1rem; row-gap:.6rem; }
+  .site:not(.vision) .contacts .contact-row { margin-block: .44rem; gap: .65em; }
+  .site:not(.vision) .map-links { margin-top: .8rem; }
 }
 @media(prefers-reduced-motion:reduce){ *,*::before,*::after { transition: none !important; } }

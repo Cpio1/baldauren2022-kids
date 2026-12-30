@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef } from 'react';
 import { base, phone, tel } from './content';
 import { Brush, Icon, Wave } from './illustrations';
 import { useCopy } from './site-shell';
@@ -7,6 +8,8 @@ import { useCopy } from './site-shell';
 export default function AboutSection() {
   const t = useCopy();
   const about = t.about;
+  const viewer = useRef<HTMLDialogElement>(null);
+  const yard = base + '/assets/baldauren-yard.webp';
   return <section id="about" aria-labelledby="about-title">
     <div className="about-story">
       <div className="wrap split">
@@ -17,7 +20,22 @@ export default function AboutSection() {
           <p>{about.day}</p>
           <a href="#groups" className="inline-link"><Icon name="people"/>{t.seeGroups}</a>
         </div>
-        <img className="garden" src={base+'/assets/garden.webp'} width="1536" height="1024" alt="" loading="lazy"/>
+        <button type="button" className="yard-print" aria-haspopup="dialog"
+          aria-label={about.enlarge + '. ' + about.photo} onClick={()=>viewer.current?.showModal()}>
+          <img src={yard} width="1448" height="1086" alt={about.photo} loading="lazy"/>
+          <span aria-hidden="true" className="yard-zoom">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/>
+            </svg>
+          </span>
+        </button>
+        <dialog ref={viewer} className="yard-viewer" aria-label={about.photo}
+          onClick={event=>{ if (event.target===event.currentTarget) event.currentTarget.close(); }}>
+          <img src={yard} width="1448" height="1086" alt={about.photo} loading="lazy"/>
+          <button type="button" aria-label={about.closePhoto} onClick={()=>viewer.current?.close()}>
+            <Icon name="close"/>
+          </button>
+        </dialog>
       </div>
       <Wave/>
     </div>

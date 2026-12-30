@@ -62,7 +62,7 @@
 .vision .intro::before, .vision .group::before, .vision .fact::after, .vision .meals span::before,
 .vision .pace-intro::before, .vision .pace-intro::after { display: none; }
 .vision img { filter: grayscale(1); }
-.vision.no-images :is(img,.spot) { display: none; }
+.vision.no-images :is(img,.spot,.yard-print,.contact-map) { display: none; }
 .vision :is(.wide-nav,.tools) { gap: .55rem; }
 .vision :is(.wide-nav a,.mobile-nav a,.logo,.wordmark span) { color: inherit; }
 .vision :is(.wide-nav a,.mobile-nav a) { font-size: 1.1rem; text-decoration: underline; text-underline-offset: .2em; }
@@ -126,7 +126,11 @@
 .vision.no-images :is(.contacts,.about-story) .split { display: block; }
 .vision .contact-info textarea { background: var(--surface); color: var(--text); font-size: 1em; }
 .vision:not(.size-100) :is(.split,.adaptation,.reminders) { display: block; }
-.vision:not(.size-100) .garden { margin-inline: auto; }
+.vision .yard-print { transform: none; }
+.vision .yard-print::before { display: none; }
+.vision .yard-zoom { color: var(--text); background: var(--surface); }
+.vision .contact-map { border: 2px solid currentColor; box-shadow: none; }
+.vision:not(.size-100) :is(.yard-print,.contact-map) { margin-top: 1.5rem; }
 .vision.size-150 :is(.meals,.facts), .vision.size-200 :is(.meals,.facts) { grid-template-columns: repeat(2,minmax(0,1fr)); }
 @media(min-width:1200px) {
   .vision.size-150 :is(.meals,.facts) { grid-template-columns: repeat(4,minmax(0,1fr)); }
@@ -148,7 +152,7 @@
 }
 @media(max-width:1023px) {
   .vision :is(.split,.adaptation,.reminders) { display:block; }
-  .vision .garden { margin-inline:auto; }
+  .vision :is(.yard-print,.contact-map) { margin-top: 1.5rem; }
   .vision .guide-tabs { grid-template-columns: 1fr; }
   .vision .guide-tabs button { flex-direction: row; }
   .vision :is(.group-list,.meals,.facts) { grid-template-columns:repeat(2,minmax(0,1fr)); }

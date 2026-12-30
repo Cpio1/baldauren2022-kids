@@ -5,7 +5,9 @@ export const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const phone = '+7 707 761 12 37';
 export const tel = 'tel:+77077611237';
 export const instagram = 'https://www.instagram.com/bal_dauren2022/';
-export const map = 'https://2gis.kz/almaty/search/' + encodeURIComponent('село Рахат, Енбекшиказахский район, Коксай, Виноградная, 58');
+// Виноградная, 58. The 2GIS widget and the app link point to the same address.
+export const map = 'https://2gis.kz/almaty/geo/77.410128,43.381084?m=77.410128,43.381084/17';
+export const mapWidget = 'https://makemap.2gis.ru/widget?data=eJw9j1FrwjAUhf_L2WuQ1KqtgT0My1xHJ3YIsg0firm6SNqUJOK09L8PU7b7ds-55_DdDsZKsiSXZGryVpGD-Orgry1B4Jkqf7YEhtaalqwPfgevvL77_PWldKtFwovNppbLjH9kpZeLeZ7ll7dT_ggGSW5vVeuVaUKgKM-rxZwXSenmyydeZKUPe_Z-ul6Oq83xHtobbSwEHg6zaRxPwXDLG0k_EBH_m57hOEBfA9JAvDaq8aHBWKmayoeHkmQ0iXg0TtkkHsVpxNPJrmdQEiLqdwx11a6NUwNkB115iP9LBn2Xh45knDLcjKkholnP4PbWaL39JtKfQT1U2lH_C3k5am4';
 export const documentsUrl = 'https://drive.google.com/drive/folders/1k-Cc2T8OK39eDcnW1pgtf2IXQMst5EaS?usp=sharing';
 export const sections = ['about','groups','food','parents','documents','contacts'];
 export const groupNames = ['Балапан','Ақбота','Күншуақ'];
@@ -17,7 +19,10 @@ export const content = {
     skip:'Мазмұнға өту', top:'Беттің басына оралу', menu:'Мәзір', close:'Мәзірді жабу',
     vision:'Нашар көретіндерге арналған нұсқа', defaultView:'Қалыпты нұсқаға оралу',
     place:'Рахат ауылы, Алматы облысы',
+    mapTitle:'2GIS картасындағы «Балдәурен 2022» балабақшасы, Виноградная көшесі, 58',
     about: {
+      photo:'«Балдәурен 2022» балабақшасының ғимараты мен ойын алаңы',
+      enlarge:'Фотосуретті үлкейту', closePhoto:'Фотосуретті жабу',
       lead:'«Балдәурен 2022» бөбекжай-балабақшасы Рахат ауылында орналасқан. Біз 3 пен 5 жас аралығындағы балаларды қабылдаймыз. Оқыту мен тәрбие қазақ тілінде жүргізіледі.',
       groups:'Үш жастағы балалар «Балапан» тобына, төрт жастағылар «Ақбота» тобына барады. Бес жастағы балалар «Күншуақ» тобында мектепке дайындалады.',
       day:'Балабақша сағат 08:00-ден 18:00-ге дейін жұмыс істейді. Балалар күніне төрт рет тамақтанады.',
@@ -44,6 +49,7 @@ export const content = {
     contact:'Байланыс', addressLabel:'Мекенжайымыз',
     address:'Алматы облысы, Еңбекшіқазақ ауданы, Есік қаласы, Рахат ауылдық округі, Рахат ауылы, «Көксай» тұтыну кооперативі, Виноградная көшесі, 58',
     maps:'2GIS-тен ашу', copy:'Мекенжайды көшіру', copied:'Мекенжай көшірілді',
+    copyShort:'Көшіру', copiedShort:'Көшірілді',
     legal:'«Балдәурен 2022» бөбекжай-балабақшасы ЖШС',
     openInstagram:'Instagram парақшасын ашу',
   },
@@ -54,7 +60,10 @@ export const content = {
     skip:'К содержанию', top:'В начало страницы', menu:'Меню', close:'Закрыть меню',
     vision:'Версия для слабовидящих', defaultView:'Вернуться к обычной версии',
     place:'Село Рахат, Алматинская область',
+    mapTitle:'Детский сад «Балдәурен 2022» на карте 2ГИС, улица Виноградная, 58',
     about: {
+      photo:'Здание и игровая площадка детского сада «Балдәурен 2022»',
+      enlarge:'Увеличить фотографию', closePhoto:'Закрыть фотографию',
       lead:'«Балдәурен 2022» — ясли-сад в селе Рахат. Мы принимаем детей от 3 до 5 лет. Воспитатели общаются с детьми и проводят занятия на казахском языке.',
       groups:'Трёхлетние дети ходят в группу «Балапан», четырёхлетние — в «Ақбота». В пять лет ребята готовятся к школе в группе «Күншуақ».',
       day:'Садик открыт с 08:00 до 18:00. Дети питаются четыре раза в день.',
@@ -81,6 +90,7 @@ export const content = {
     contact:'Контакты', addressLabel:'Наш адрес',
     address:'Алматинская область, Енбекшиказахский район, город Есик, Рахатский сельский округ, село Рахат, потребительский кооператив «Көксай», улица Виноградная, 58',
     maps:'Открыть в 2ГИС', copy:'Скопировать адрес', copied:'Адрес скопирован',
+    copyShort:'Копировать', copiedShort:'Скопировано',
     legal:'ТОО «Ясли-сад „Балдәурен 2022“»',
     openInstagram:'Открыть страницу в Instagram',
   },

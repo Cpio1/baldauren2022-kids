@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { base, documentsUrl, groupNames, instagram, map, phone, tel } from './content';
+import { base, documentsUrl, groupNames, instagram, map, mapWidget, phone, tel } from './content';
 import { Brush, Folder, Icon, Plane, Wave } from './illustrations';
 import { useCopy } from './site-shell';
 import AboutSection from './about-section';
@@ -131,11 +131,17 @@ export default function Home() {
           </address>
           <div className="map-links flex flex-wrap items-center">
             <a className="button primary" href={map} target="_blank" rel="noreferrer"><Icon name="map"/>{t.maps}</a>
-            <button className="copy" onClick={copyAddress} aria-live="polite"><Icon name={copied?'check':'copy'}/>{copied?t.copied:t.copy}</button>
+            <button className="copy" onClick={copyAddress} aria-live="polite" aria-label={copied?t.copied:t.copy}>
+              <Icon name={copied?'check':'copy'}/>
+              <span className="copy-full">{copied?t.copied:t.copy}</span>
+              <span className="copy-short">{copied?t.copiedShort:t.copyShort}</span>
+            </button>
           </div>
           {showCopyText&&<textarea aria-label={t.copy} ref={copyField} readOnly rows={5} value={t.address}/>}
         </div>
-        <img src={base+'/assets/garden.webp'} alt="" width="1536" height="1024" loading="lazy" className="garden"/>
+        <iframe className="contact-map" src={mapWidget} title={t.mapTitle}
+          width="530" height="380" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen/>
       </div>
     </section>
   </>;
