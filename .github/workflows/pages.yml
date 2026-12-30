@@ -38,6 +38,8 @@ jobs:
           NEXT_TELEMETRY_DISABLED: '1'
         run: npm run build
       - name: Check exported files
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           test -s out/index.html
           for section in about groups food parents documents contacts; do
@@ -48,6 +50,7 @@ jobs:
           test -d out/_next/static
           test -s out/assets/meadow.webp
           test -s out/assets/meals.webp
+          node scripts/check-pages.mjs "$PAGES_URL"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./out
